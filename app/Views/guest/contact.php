@@ -29,12 +29,12 @@
                     <input type="text"
                            name="nama"
                            id="nama"
-                           class="form-control <?= isset($validation) && $validation->hasError('nama') ? 'is-invalid' : '' ?>"
+                           class="form-control <?= isset($errors['nama']) ? 'is-invalid' : '' ?>"
                            value="<?= old('nama') ?>"
                            placeholder="Masukkan nama Anda"
                            required>
-                    <?php if (isset($validation) && $validation->hasError('nama')): ?>
-                        <div class="invalid-feedback"><?= esc($validation->getError('nama')) ?></div>
+                    <?php if (isset($errors['nama'])): ?>
+                        <div class="invalid-feedback"><?= esc($errors['nama']) ?></div>
                     <?php endif; ?>
                 </div>
 
@@ -43,12 +43,12 @@
                     <input type="email"
                            name="email"
                            id="email"
-                           class="form-control <?= isset($validation) && $validation->hasError('email') ? 'is-invalid' : '' ?>"
+                           class="form-control <?= isset($errors['email']) ? 'is-invalid' : '' ?>"
                            value="<?= old('email') ?>"
                            placeholder="nama@contoh.com"
                            required>
-                    <?php if (isset($validation) && $validation->hasError('email')): ?>
-                        <div class="invalid-feedback"><?= esc($validation->getError('email')) ?></div>
+                    <?php if (isset($errors['email'])): ?>
+                        <div class="invalid-feedback"><?= esc($errors['email']) ?></div>
                     <?php endif; ?>
                 </div>
 
@@ -57,12 +57,12 @@
                     <input type="text"
                            name="subjek"
                            id="subjek"
-                           class="form-control <?= isset($validation) && $validation->hasError('subjek') ? 'is-invalid' : '' ?>"
+                           class="form-control <?= isset($errors['subjek']) ? 'is-invalid' : '' ?>"
                            value="<?= old('subjek') ?>"
                            placeholder="Contoh: Usulan Novelis Baru"
                            required>
-                    <?php if (isset($validation) && $validation->hasError('subjek')): ?>
-                        <div class="invalid-feedback"><?= esc($validation->getError('subjek')) ?></div>
+                    <?php if (isset($errors['subjek'])): ?>
+                        <div class="invalid-feedback"><?= esc($errors['subjek']) ?></div>
                     <?php endif; ?>
                 </div>
 
@@ -71,11 +71,11 @@
                     <textarea name="pesan"
                               id="pesan"
                               rows="4"
-                              class="form-control <?= isset($validation) && $validation->hasError('pesan') ? 'is-invalid' : '' ?>"
+                              class="form-control <?= isset($errors['pesan']) ? 'is-invalid' : '' ?>"
                               placeholder="Tulis pesan Anda minimal 10 karakter..."
                               required><?= old('pesan') ?></textarea>
-                    <?php if (isset($validation) && $validation->hasError('pesan')): ?>
-                        <div class="invalid-feedback"><?= esc($validation->getError('pesan')) ?></div>
+                    <?php if (isset($errors['pesan'])): ?>
+                        <div class="invalid-feedback"><?= esc($errors['pesan']) ?></div>
                     <?php endif; ?>
                 </div>
 

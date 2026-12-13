@@ -28,8 +28,8 @@ class Auth extends BaseController
         }
 
         return view('auth/register', [
-            'title'      => 'Register Anggota',
-            'validation' => session()->getFlashdata('validation'),
+            'title'  => 'Register Anggota',
+            'errors' => session()->getFlashdata('errors') ?? [],
         ]);
     }
 
@@ -109,7 +109,7 @@ class Auth extends BaseController
         if (! $this->validate($rules)) {
             return redirect()->back()
                 ->withInput()
-                ->with('validation', $this->validator);
+                ->with('errors', $this->validator->getErrors());
         }
 
         // Validasi Captcha (case-insensitive)
@@ -151,8 +151,8 @@ class Auth extends BaseController
         }
 
         return view('auth/login', [
-            'title'      => 'Login',
-            'validation' => session()->getFlashdata('validation'),
+            'title'  => 'Login',
+            'errors' => session()->getFlashdata('errors') ?? [],
         ]);
     }
 
@@ -166,7 +166,7 @@ class Auth extends BaseController
         if (! $this->validate($rules)) {
             return redirect()->back()
                 ->withInput()
-                ->with('validation', $this->validator);
+                ->with('errors', $this->validator->getErrors());
         }
 
         $email    = strtolower(trim((string) $this->request->getPost('email')));

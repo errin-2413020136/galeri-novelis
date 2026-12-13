@@ -84,8 +84,8 @@ class Home extends BaseController
     public function contact(): string
     {
         return view('guest/contact', [
-            'title'      => 'Contact Us',
-            'validation' => session()->getFlashdata('validation'),
+            'title'  => 'Contact Us',
+            'errors' => session()->getFlashdata('errors') ?? [],
         ]);
     }
 
@@ -101,7 +101,7 @@ class Home extends BaseController
         if (! $this->validate($rules)) {
             return redirect()->back()
                 ->withInput()
-                ->with('validation', $this->validator);
+                ->with('errors', $this->validator->getErrors());
         }
 
         $contactModel = new ContactModel();

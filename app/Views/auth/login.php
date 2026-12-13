@@ -19,12 +19,12 @@
                     <input type="email"
                            name="email"
                            id="email"
-                           class="form-control <?= isset($validation) && $validation->hasError('email') ? 'is-invalid' : '' ?>"
+                           class="form-control <?= isset($errors['email']) ? 'is-invalid' : '' ?>"
                            value="<?= old('email') ?>"
                            placeholder="nama@domain.com"
                            required>
-                    <?php if (isset($validation) && $validation->hasError('email')): ?>
-                        <div class="invalid-feedback"><?= esc($validation->getError('email')) ?></div>
+                    <?php if (isset($errors['email'])): ?>
+                        <div class="invalid-feedback"><?= esc($errors['email']) ?></div>
                     <?php endif; ?>
                 </div>
 
@@ -33,11 +33,11 @@
                     <input type="password"
                            name="password"
                            id="password"
-                           class="form-control <?= isset($validation) && $validation->hasError('password') ? 'is-invalid' : '' ?>"
+                           class="form-control <?= isset($errors['password']) ? 'is-invalid' : '' ?>"
                            placeholder="Masukkan password"
                            required>
-                    <?php if (isset($validation) && $validation->hasError('password')): ?>
-                        <div class="invalid-feedback"><?= esc($validation->getError('password')) ?></div>
+                    <?php if (isset($errors['password'])): ?>
+                        <div class="invalid-feedback"><?= esc($errors['password']) ?></div>
                     <?php endif; ?>
                 </div>
 

@@ -10,6 +10,17 @@
                 <p class="text-muted small mb-0">Lengkapi seluruh data berikut untuk mendaftar sebagai kontributor Galeri Novelis.</p>
             </div>
 
+            <?php if (! empty($errors)): ?>
+                <div class="alert alert-danger">
+                    <div class="fw-semibold mb-1"><i class="bi bi-exclamation-circle me-1"></i>Periksa kembali data pendaftaran Anda:</div>
+                    <ul class="mb-0 small">
+                        <?php foreach ($errors as $err): ?>
+                            <li><?= esc($err) ?></li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+            <?php endif; ?>
+
             <form action="<?= base_url('register') ?>" method="post" enctype="multipart/form-data" novalidate>
                 <?= csrf_field() ?>
 
@@ -20,12 +31,12 @@
                         <input type="text"
                                name="nama"
                                id="nama"
-                               class="form-control <?= isset($validation) && $validation->hasError('nama') ? 'is-invalid' : '' ?>"
+                               class="form-control <?= isset($errors['nama']) ? 'is-invalid' : '' ?>"
                                value="<?= old('nama') ?>"
                                placeholder="Nama lengkap"
                                required>
-                        <?php if (isset($validation) && $validation->hasError('nama')): ?>
-                            <div class="invalid-feedback"><?= esc($validation->getError('nama')) ?></div>
+                        <?php if (isset($errors['nama'])): ?>
+                            <div class="invalid-feedback"><?= esc($errors['nama']) ?></div>
                         <?php endif; ?>
                     </div>
 
@@ -36,12 +47,12 @@
                                name="npm"
                                id="npm"
                                inputmode="numeric"
-                               class="form-control <?= isset($validation) && $validation->hasError('npm') ? 'is-invalid' : '' ?>"
+                               class="form-control <?= isset($errors['npm']) ? 'is-invalid' : '' ?>"
                                value="<?= old('npm') ?>"
                                placeholder="Contoh: 2413020136"
                                required>
-                        <?php if (isset($validation) && $validation->hasError('npm')): ?>
-                            <div class="invalid-feedback"><?= esc($validation->getError('npm')) ?></div>
+                        <?php if (isset($errors['npm'])): ?>
+                            <div class="invalid-feedback"><?= esc($errors['npm']) ?></div>
                         <?php endif; ?>
                     </div>
 
@@ -51,11 +62,11 @@
                         <textarea name="alamat"
                                   id="alamat"
                                   rows="2"
-                                  class="form-control <?= isset($validation) && $validation->hasError('alamat') ? 'is-invalid' : '' ?>"
+                                  class="form-control <?= isset($errors['alamat']) ? 'is-invalid' : '' ?>"
                                   placeholder="Masukkan alamat tempat tinggal"
                                   required><?= old('alamat') ?></textarea>
-                        <?php if (isset($validation) && $validation->hasError('alamat')): ?>
-                            <div class="invalid-feedback"><?= esc($validation->getError('alamat')) ?></div>
+                        <?php if (isset($errors['alamat'])): ?>
+                            <div class="invalid-feedback"><?= esc($errors['alamat']) ?></div>
                         <?php endif; ?>
                     </div>
 
@@ -65,13 +76,13 @@
                         <input type="tel"
                                name="telp"
                                id="telp"
-                               class="form-control <?= isset($validation) && $validation->hasError('telp') ? 'is-invalid' : '' ?>"
+                               class="form-control <?= isset($errors['telp']) ? 'is-invalid' : '' ?>"
                                value="<?= old('telp') ?>"
                                placeholder="081234567890"
                                required>
                         <div class="form-text">Format: diawali 08 / 62 / +62 (10–15 digit).</div>
-                        <?php if (isset($validation) && $validation->hasError('telp')): ?>
-                            <div class="invalid-feedback"><?= esc($validation->getError('telp')) ?></div>
+                        <?php if (isset($errors['telp'])): ?>
+                            <div class="invalid-feedback"><?= esc($errors['telp']) ?></div>
                         <?php endif; ?>
                     </div>
 
@@ -81,13 +92,13 @@
                         <input type="email"
                                name="email"
                                id="email"
-                               class="form-control <?= isset($validation) && $validation->hasError('email') ? 'is-invalid' : '' ?>"
+                               class="form-control <?= isset($errors['email']) ? 'is-invalid' : '' ?>"
                                value="<?= old('email') ?>"
                                placeholder="nama@domain.com"
                                required>
                         <div class="form-text">Gunakan format valid: <code>xxx@xxx.xxx</code>.</div>
-                        <?php if (isset($validation) && $validation->hasError('email')): ?>
-                            <div class="invalid-feedback"><?= esc($validation->getError('email')) ?></div>
+                        <?php if (isset($errors['email'])): ?>
+                            <div class="invalid-feedback"><?= esc($errors['email']) ?></div>
                         <?php endif; ?>
                     </div>
 
@@ -97,11 +108,11 @@
                         <input type="password"
                                name="password"
                                id="password"
-                               class="form-control <?= isset($validation) && $validation->hasError('password') ? 'is-invalid' : '' ?>"
+                               class="form-control <?= isset($errors['password']) ? 'is-invalid' : '' ?>"
                                placeholder="Minimal 6 karakter"
                                required>
-                        <?php if (isset($validation) && $validation->hasError('password')): ?>
-                            <div class="invalid-feedback"><?= esc($validation->getError('password')) ?></div>
+                        <?php if (isset($errors['password'])): ?>
+                            <div class="invalid-feedback"><?= esc($errors['password']) ?></div>
                         <?php endif; ?>
                     </div>
 
@@ -111,11 +122,11 @@
                         <input type="password"
                                name="password_confirm"
                                id="password_confirm"
-                               class="form-control <?= isset($validation) && $validation->hasError('password_confirm') ? 'is-invalid' : '' ?>"
+                               class="form-control <?= isset($errors['password_confirm']) ? 'is-invalid' : '' ?>"
                                placeholder="Ketik ulang password"
                                required>
-                        <?php if (isset($validation) && $validation->hasError('password_confirm')): ?>
-                            <div class="invalid-feedback"><?= esc($validation->getError('password_confirm')) ?></div>
+                        <?php if (isset($errors['password_confirm'])): ?>
+                            <div class="invalid-feedback"><?= esc($errors['password_confirm']) ?></div>
                         <?php endif; ?>
                     </div>
 
@@ -126,11 +137,11 @@
                                name="photo"
                                id="photo"
                                accept=".jpg,.jpeg,.png,.webp,image/*"
-                               class="form-control <?= isset($validation) && $validation->hasError('photo') ? 'is-invalid' : '' ?>"
+                               class="form-control <?= isset($errors['photo']) ? 'is-invalid' : '' ?>"
                                required>
                         <div class="form-text">Format: JPG, JPEG, PNG, WEBP. Ukuran maksimal: 2 MB.</div>
-                        <?php if (isset($validation) && $validation->hasError('photo')): ?>
-                            <div class="invalid-feedback"><?= esc($validation->getError('photo')) ?></div>
+                        <?php if (isset($errors['photo'])): ?>
+                            <div class="invalid-feedback"><?= esc($errors['photo']) ?></div>
                         <?php endif; ?>
                         <div class="mt-2 d-none" id="photoPreviewWrap">
                             <img id="photoPreview" src="#" alt="Preview Foto" class="rounded border" style="width: 84px; height: 84px; object-fit: cover;">
@@ -153,12 +164,12 @@
                         <input type="text"
                                name="captcha"
                                id="captcha"
-                               class="form-control <?= isset($validation) && $validation->hasError('captcha') ? 'is-invalid' : '' ?>"
+                               class="form-control <?= isset($errors['captcha']) ? 'is-invalid' : '' ?>"
                                placeholder="Masukkan kode di atas"
                                autocomplete="off"
                                required>
-                        <?php if (isset($validation) && $validation->hasError('captcha')): ?>
-                            <div class="invalid-feedback"><?= esc($validation->getError('captcha')) ?></div>
+                        <?php if (isset($errors['captcha'])): ?>
+                            <div class="invalid-feedback"><?= esc($errors['captcha']) ?></div>
                         <?php endif; ?>
                     </div>
                 </div>
